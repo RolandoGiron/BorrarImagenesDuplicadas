@@ -1,0 +1,149 @@
+================================================================================
+                    INICIO RÁPIDO - ESCÁNER DE DUPLICADOS
+================================================================================
+
+PARA TU CASO ESPECÍFICO: 24,782 imágenes / 141 GB / 403 carpetas
+
+================================================================================
+PASO 1: INSTALAR DEPENDENCIAS
+================================================================================
+
+Ejecuta en la terminal:
+
+    pip install -r requirements.txt
+
+Esto instalará: Pillow (para procesar imágenes) e imagehash (para detección)
+
+================================================================================
+PASO 2: EJECUTAR EL ESCÁNER (OPCIÓN FÁCIL)
+================================================================================
+
+Doble clic en:  scan_24k_images.bat
+
+Verás un menú con opciones:
+    1. Escaneo RÁPIDO (15-25 minutos) - RECOMENDADO PARA EMPEZAR
+    2. Escaneo COMPLETO (60-120 minutos) - Para después
+    3. REANUDAR - Si se interrumpió
+
+================================================================================
+PASO 3: EJECUTAR EL ESCÁNER (OPCIÓN LÍNEA DE COMANDOS)
+================================================================================
+
+Para escaneo rápido (solo duplicados exactos):
+
+    python find_duplicates.py C:\FotosCumple3Antonella\Fotos --method hash
+
+Para escaneo completo (incluye similares):
+
+    python find_duplicates.py C:\FotosCumple3Antonella\Fotos --method auto
+
+Si se interrumpe, reanudar con:
+
+    python find_duplicates.py C:\FotosCumple3Antonella\Fotos --resume
+
+================================================================================
+DURANTE EL ESCANEO VERÁS:
+================================================================================
+
+    Progress: 1500/24782 files | Speed: 15.3 files/sec | ETA: 24m 12s | Found: 1487 valid images
+
+    - Progreso actual
+    - Velocidad de procesamiento
+    - Tiempo estimado restante
+    - Imágenes válidas encontradas
+
+El progreso se guarda automáticamente cada 500 archivos.
+
+================================================================================
+DESPUÉS DEL ESCANEO:
+================================================================================
+
+Se generará un archivo: duplicates_report_YYYYMMDD_HHMMSS.txt
+
+Contendrá:
+    ✓ Resumen de estadísticas
+    ✓ Grupos de duplicados encontrados
+    ✓ Qué archivo MANTENER (más antiguo)
+    ✓ Qué archivos BORRAR (duplicados)
+    ✓ Lista de rutas para borrar fácilmente
+
+IMPORTANTE: El script NUNCA borra archivos automáticamente.
+            Revisa el reporte cuidadosamente antes de borrar.
+
+================================================================================
+RESPUESTAS A PREGUNTAS FRECUENTES
+================================================================================
+
+Q: ¿Cuánto tiempo tomará?
+A: Modo rápido (hash): 15-25 minutos
+   Modo completo (auto): 60-120 minutos
+
+Q: ¿Cuánta memoria usará?
+A: Aproximadamente 300-500 MB de RAM
+
+Q: ¿Qué pasa si se interrumpe?
+A: El progreso se guarda cada 500 archivos. Usa --resume para continuar.
+
+Q: ¿Puede dañar mis fotos?
+A: NO. El script solo LEE archivos, nunca los modifica ni borra.
+
+Q: ¿Qué método usar primero?
+A: Usa "hash" primero (rápido). Si quieres más detalle, después "auto".
+
+Q: ¿Cuánto espacio recuperaré?
+A: Típicamente 2-10% en colecciones de fotos (3-14 GB en tu caso)
+
+================================================================================
+ARCHIVOS IMPORTANTES:
+================================================================================
+
+README.md               - Documentación completa
+GUIA_24K_IMAGENES.md   - Guía específica para grandes colecciones
+scan_24k_images.bat    - Script con menú interactivo (Windows)
+find_duplicates.py     - Script principal de Python
+requirements.txt       - Dependencias necesarias
+
+================================================================================
+EJEMPLO COMPLETO DEL PROCESO:
+================================================================================
+
+1. pip install -r requirements.txt
+
+2. python find_duplicates.py C:\FotosCumple3Antonella\Fotos --method hash
+
+   (Esperar 15-25 minutos...)
+
+3. Abrir el archivo: duplicates_report_20250123_143022.txt
+
+4. Revisar los grupos de duplicados:
+
+   DUPLICATE GROUP #1 (3 files)
+   ────────────────────────────
+   [KEEP] Original (oldest):
+     Path: C:\...\IMG_5675.JPG
+
+   [DELETE] Duplicate #1:
+     Path: C:\...\Copy\IMG_5675.JPG
+
+   [DELETE] Duplicate #2:
+     Path: C:\...\Backup\IMG_5675.JPG
+
+5. Ir a esas rutas y verificar que son duplicados
+
+6. Borrar los marcados como [DELETE]
+
+7. ¡Listo! Espacio recuperado.
+
+================================================================================
+SOPORTE Y AYUDA:
+================================================================================
+
+- Lee: GUIA_24K_IMAGENES.md para más detalles
+- Lee: README.md para documentación completa
+- Usa: python find_duplicates.py --help para ver todas las opciones
+
+================================================================================
+
+¡Éxito con tu escaneo! Recuerda hacer backup antes de borrar archivos.
+
+================================================================================
